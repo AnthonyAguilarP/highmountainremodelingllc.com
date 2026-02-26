@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Mountain Remodeling LLC</title>
+    <style>
+        :root {
+            --primary: #336892;
+            --secondary: #8aac8c;
+            --accent: #c7af9c;
+            --light: #f6f7f7;
+            --dark: #2c3e50;
+            --overlay: rgba(0, 0, 0, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { color: var(--dark); line-height: 1.6; background: var(--light); overflow-x: hidden; }
+        html[lang="en"] .lang-en { display: block; }
+        html[lang="en"] .lang-es { display: none; }
+        html[lang="es"] .lang-es { display: block; }
+        html[lang="es"] .lang-en { display: none; }
+
+        /* TOP BAR */
+        .nav-container { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav { max-width: 1200px; margin: auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .contact-info { display: flex; gap: 1rem; font-size: .9rem; }
+        .contact-info a { color: var(--dark); text-decoration: none; }
+        .lang-switcher { background: var(--primary); color: #fff; padding: .4rem .8rem; border-radius: 20px; cursor: pointer; border: 2px solid #fff; transition: .3s; font-size: .9rem; }
+        .lang-switcher:hover { background: var(--secondary); }
+
+        /* NAV LINKS - DESKTOP */
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; padding: .5rem 1rem; border-radius: 25px; transition: .3s; }
+        .nav-links a:hover { color: var(--primary); background: var(--light); }
+
+        /* MOBILE SIDEBAR */
+        .menu-toggle { display: none; cursor: pointer; font-size: 1.5rem; color: var(--dark); }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 80%; height: 100vh; background: #fff; box-shadow: 2px 0 8px rgba(0,0,0,0.2); padding: 2rem 1rem; transition: left .3s ease; z-index: 1100; }
+        .sidebar.open { left: 0; }
+        .sidebar .close-btn { display: block; margin-bottom: 2rem; font-size: 1.2rem; cursor: pointer; color: var(--dark); }
+        .sidebar nav { display: flex; flex-direction: column; gap: 1.5rem; }
+        .sidebar nav a { color: var(--dark); font-weight: 500; font-size: 1.1rem; text-decoration: none; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--overlay); opacity: 0; visibility: hidden; transition: opacity .3s ease; z-index: 1050; }
+        .overlay.open { opacity: 1; visibility: visible; }
+
+        /* HERO & CONTENT */
+        .hero { position: relative; width: 100%; height: 80vh; overflow: hidden; }
+        .hero video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: auto; height: 100%; min-width: 100%; min-height: 100%; object-fit: cover; }
+        .hero-overlay { background: var(--overlay); position: absolute; inset: 0; }
+        .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; color: #fff; padding: 0 1rem; }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 2rem; }
+        .btn { background: var(--accent); color: #fff; padding: 1rem 2rem; border: none; border-radius: 25px; cursor: pointer; transition: .3s; }
+        .btn:hover { background: var(--secondary); }
+        /* WhatsApp button */
+        .whatsapp-btn {
+          position: absolute;
+          bottom: 20%;
+          right: 20px;
+          background: #25D366;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+          z-index: 3;
+        }
+        .whatsapp-btn img {
+          width: 35px;
+          height: 35px;
+        }
+
+        /* SECTIONS */
+        section { padding: 5rem 2rem; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: var(--primary); position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent); margin: 1rem auto; }
+        .grid { display: grid; gap: 2rem; }
+        .services-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .service-card, .process-step { background: #fff; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform .3s; }
+        .service-card:hover { transform: translateY(-8px); }
+        .process-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 20px;}
+        .gallery-item { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .estimate { background: var(--secondary); color: #fff; text-align: center; padding: 3rem 2rem; border-radius: 15px; }
+        .faq { max-width: 800px; margin: auto; }
+        .faq-item { margin-bottom: 1.5rem; }
+        .faq-item h4 { font-weight: 500; margin-bottom: .5rem; }
+        footer { text-align: center; padding: 2rem 0; background: var(--dark); color: #fff; }
+
+        /* MAP */
+        .map-container { width: 100%; height: 400px; margin-top: 2rem; }
+        .map-container iframe { width: 100%; height: 100%; border: 0; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links, .contact-info { display: none; }
+            .menu-toggle { display: block; }
+            .section-title { font-size: 2rem; }
+        }
+
+        /* REVIEWS SECTION */
+    .reviews-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .review-card {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .review-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stars {
+        color: #ffc107;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .review-text {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .client-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+
+    .client-name {
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    .review-date {
+        color: #666;
+    }
+
+    @media (max-width: 768px) {
+        .reviews-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Botones de contacto flotantes */
+/* Botones de contacto flotantes - Mejorado */
+    .contact-buttons {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+
+    .contact-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-btn::after {
+        content: attr(aria-label);
+        position: absolute;
+        right: 70px;
+        white-space: nowrap;
+        background: var(--dark);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+
+    .contact-btn:hover {
+        transform: scale(1.1) translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+
+    .contact-btn:hover::after {
+        opacity: 1;
+        right: 75px;
+    }
+
+    .call-btn {
+        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    }
+
+    .facebook-btn {
+        background: linear-gradient(135deg, #1877F2 0%, #0D47A1 100%);
+    }
+
+    .whatsapp-btn {
+        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    }
+
+    .contact-btn img {
+        width: 28px;
+        height: 28px;
+        transition: transform 0.3s ease;
+    }
+
+    .contact-btn:hover img {
+        transform: rotate(10deg) scale(1.1);
+    }
+
+    /* Animación de pulso para llamar atención */
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    .call-btn {
+        animation: pulse 2s infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .contact-buttons {
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        .contact-btn {
+            width: 55px;
+            height: 55px;
+        }
+        
+        .contact-btn::after {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            right: 65px;
+        }
+        
+        .contact-btn:hover::after {
+            right: 70px;
+        }
+    }
+
+    .logo {
+        width: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+     /* About Section */
+    #about {
+        background: var(--light);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 4rem;
+    }
+
+    .about-content {
+        padding-right: 2rem;
+    }
+
+    .about-text {
+        margin: 1.5rem 0;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--dark);
+    }
+
+    .about-image {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .image-frame {
+        border: 4px solid var(--accent);
+        border-radius: 15px;
+        overflow: hidden;
+        transform: rotate(-2deg);
+    }
+
+    .image-frame img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        transform: rotate(2deg) scale(1.1);
+    }
+
+    .about-features {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: rgba(255,255,255,0.9);
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .about-content {
+            padding-right: 0;
+            order: 2;
+        }
+        
+        .image-frame img {
+            height: 400px;
+        }
+        
+        .about-features {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .image-frame {
+            margin: 0 -2rem;
+            border-radius: 0;
+        }
+    }
+
+    .instagram-btn {
+            background: linear-gradient(135deg, #E1306C 0%, #C13584 100%);
+            animation: pulse 3s infinite;
+        }
+        .tiktok-btn {
+            background: linear-gradient(135deg, #000000 0%, #69C9D0 100%);
+        }
+
+        /* Insurance & Estimates Section */
+        .insurance-estimates {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin: 3rem auto;
+            max-width: 1200px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .insurance-estimates h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .insurance-estimates p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .insurance-badges {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .badge-text {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .insurance-badges {
+                gap: 2rem;
+            }
+            
+            .badge {
+                padding: 1rem;
+            }
+            
+            .insurance-estimates h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar & overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times; Close</span>
+        <nav>
+            <a href="#services"><span class="lang-en">Services</span><span class="lang-es">Servicios</span></a>
+            <a href="#process"><span class="lang-en">Our Process</span><span class="lang-es">Proceso</span></a>
+            <a href="#gallery"><span class="lang-en">Gallery</span><span class="lang-es">Galería</span></a>
+            <a href="#estimate"><span class="lang-en">Free Estimate</span><span class="lang-es">Estimación Gratis</span></a>
+            <div class="contact-info">
+                <a href="tel:+18283784234">+1 (828) 378-4234</a>
+                <span>Weaverville, NC</span>
+            </div>
+            <button class="lang-switcher" onclick="toggleLanguage()">EN/ES</button>
+        </nav>
+    </aside>
+
+    <!-- Top navigation -->
+    <div class="nav-container">
+        <nav>
+            <img src="logo.svg" alt="logo" class="logo">
+           
+            <span class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">&#9776;</span>
+            <div class="nav-links">
+                <a href="#services"><span class="lang-en">Services</span><span class="lang-es">Servicios</span></a>
+                <a href="#process"><span class="lang-en">Our Process</span><span class="lang-es">Proceso</span></a>
+                <a href="#gallery"><span class="lang-en">Gallery</span><span class="lang-es">Galería</span></a>
+                <a href="#estimate"><span class="lang-en">Free Estimate</span><span class="lang-es">Estimación Gratis</span></a>
+            </div>
+            <div class="contact-info">
+                <a href="tel:+18283784234">+1 (828) 378-4234</a>
+                <span>Weaverville, NC</span>
+            </div>
+            <button class="lang-switcher" onclick="toggleLanguage()">EN/ES</button>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1><span class="lang-en">High Mountain Remodeling LLC</span><span class="lang-es">High Mountain Remodeling LLC</span></h1>
+            <p><span class="lang-en">Professional Home Renovation Services</span><span class="lang-es">Servicios Profesionales de Renovación</span></p>
+            <button class="btn" onclick="window.location='tel:+18283784234'"><span class="lang-en">Get Free Estimate</span><span class="lang-es">Obtener Estimación Gratis</span></button>
+        </div>
+        
+        <div class="contact-buttons">
+            <!-- Call Button -->
+            <a class="contact-btn call-btn" href="tel:+18283784234" aria-label="Call Now" data-lang-en="Call Now" data-lang-es="Llamar Ahora">
+                <img src="https://cdn-icons-png.flaticon.com/512/3616/3616215.png" alt="Phone icon">
+            </a>
+            <!-- Facebook Button -->
+            <a class="contact-btn facebook-btn" href="https://www.facebook.com/profile.php?id=100095158531218" target="_blank" aria-label="Facebook" data-lang-en="Visit Facebook" data-lang-es="Visita Facebook">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook icon">
+            </a>
+            <!-- WhatsApp Button -->
+            <a class="contact-btn whatsapp-btn" href="https://api.whatsapp.com/send?phone=18283784234&text=Hola,%20quiero%20un%20presupuesto" target="_blank" aria-label="Chat on WhatsApp" data-lang-en="Chat on WhatsApp" data-lang-es="Chatear por WhatsApp">
+                <img src="https://cdn-icons-png.flaticon.com/512/4494/4494494.png" alt="WhatsApp icon">
+            </a>
+            <!-- Instagram Button -->
+            <a class="contact-btn instagram-btn" href="https://www.instagram.com/high_mountain_remodeling_llc?igsh=ejQ1Z3hqNnVucDNp" target="_blank" aria-label="Instagram" data-lang-en="Follow on Instagram" data-lang-es="Seguir en Instagram">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram icon">
+            </a>
+            <!-- TikTok Button -->
+            <a class="contact-btn tiktok-btn" href="https://www.tiktok.com/@high.mountain38?_t=ZM-8wUvcn9fIiW&_r=1" target="_blank" aria-label="TikTok" data-lang-en="Follow on TikTok" data-lang-es="Seguir en TikTok">
+                <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok icon">
+            </a>
+        </div>
+    </div>
+
+    <!-- Sections -->
+    <section id="services">
+        <h2 class="section-title"><span class="lang-en">Our Services</span><span class="lang-es">Nuestros Servicios</span></h2>
+        <div class="grid services-grid">
+            <div class="service-card">
+                <h3><span class="lang-en">Kitchen Cabinets</span><span class="lang-es">Gabinetes de Cocina</span></h3>
+                <p><span class="lang-en">Custom cabinet installation and refinishing</span><span class="lang-es">Instalación y refinado de gabinetes personalizados</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Deck Renovations</span><span class="lang-es">Renovaciones de Terrazas</span></h3>
+                <p><span class="lang-en">Complete deck construction and restoration</span><span class="lang-es">Construcción y restauración completa de terrazas</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Flooring Installation & Refinishing</span><span class="lang-es">Instalación y Refinado de Pisos</span></h3>
+                <p><span class="lang-en">Hardwood, laminate, bamboo, and tile flooring</span><span class="lang-es">Pisos de madera, laminado, bambú y baldosas</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Doors and Windows</span><span class="lang-es">Puertas y Ventanas</span></h3>
+                <p><span class="lang-en">Professional door and window installation</span><span class="lang-es">Instalación profesional de puertas y ventanas</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Drywall and Paint</span><span class="lang-es">Drywall y Pintura</span></h3>
+                <p><span class="lang-en">Interior and exterior painting services</span><span class="lang-es">Servicios de pintura interior y exterior</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Junk Removal</span><span class="lang-es">Remoción de Basura</span></h3>
+                <p><span class="lang-en">Complete cleanup and debris removal</span><span class="lang-es">Limpieza completa y remoción de escombros</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Epoxy Removal</span><span class="lang-es">Remoción de Epoxy</span></h3>
+                <p><span class="lang-en">Professional epoxy coating removal</span><span class="lang-es">Remoción profesional de recubrimientos de epoxy</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Landscaping</span><span class="lang-es">Paisajismo</span></h3>
+                <p><span class="lang-en">Garden design and outdoor beautification</span><span class="lang-es">Diseño de jardines y embellecimiento exterior</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Tile and Trim</span><span class="lang-es">Baldosas y Molduras</span></h3>
+                <p><span class="lang-en">Precision tile work and trim installation</span><span class="lang-es">Trabajo de precisión en baldosas e instalación de molduras</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Home Remodeling</span><span class="lang-es">Remodelaciones de Casas</span></h3>
+                <p><span class="lang-en">Full house and kitchen remodels</span><span class="lang-es">Remodelaciones completas y cocinas</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Bathroom Renovations</span><span class="lang-es">Remodelaciones de Baños</span></h3>
+                <p><span class="lang-en">Luxury spa-style bathrooms</span><span class="lang-es">Baños de estilo spa de lujo</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Insulation</span><span class="lang-es">Insulación</span></h3>
+                <p><span class="lang-en">Energy-efficient home insulation</span><span class="lang-es">Aislamiento eficiente energéticamente</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Bamboo & Maple Flooring</span><span class="lang-es">Pisos de Bambú y Arce</span></h3>
+                <p><span class="lang-en">Installation, sanding, and finishing</span><span class="lang-es">Instalación, lijado y acabado</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Hardwood & Laminate</span><span class="lang-es">Madera Contrachapada & Laminado</span></h3>
+                <p><span class="lang-en">Custom wood floors & plywood work</span><span class="lang-es">Pisos de madera personalizados y contrachapado</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Tile & Ceramic</span><span class="lang-es">Baldosas & Cerámica</span></h3>
+                <p><span class="lang-en">Floor, wall, and backsplash tiling</span><span class="lang-es">Instalación de baldosas y cerámicas</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Painting</span><span class="lang-es">Pintura</span></h3>
+                <p><span class="lang-en">Interior & exterior professional painting</span><span class="lang-es">Pintura profesional interior y exterior</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Decks & Roofing</span><span class="lang-es">Terrazas & Techos</span></h3>
+                <p><span class="lang-en">Custom decks and roofing solutions</span><span class="lang-es">Soluciones personalizadas de terrazas y techos</span></p>
+            </div>
+            <div class="service-card">
+                <h3><span class="lang-en">Windows & Siding</span><span class="lang-es">Ventanas & Revestimientos</span></h3>
+                <p><span class="lang-en">High-quality window and siding installation</span><span class="lang-es">Instalación de ventanas y revestimientos de calidad</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" style="background: var(--light);">
+    <h2 class="section-title"><span class="lang-en">Customer Reviews</span><span class="lang-es">Opiniones de Clientes</span></h2>
+    <div class="grid reviews-grid">
+    <!-- Tarjeta 1 -->
+    <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+            <span class="lang-en">"Outstanding work! Transformed our kitchen completely. Professional and punctual."</span>
+            <span class="lang-es">"¡Trabajo excepcional! Transformaron nuestra cocina por completo. Profesionales y puntuales."</span>
+        </p>
+        <div class="client-info">
+            <span class="client-name">- María G.</span>
+            <span class="review-date">2024</span>
+        </div>
+    </div>
+    
+    <!-- Tarjeta 2 -->
+    <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+            <span class="lang-en">"Best flooring installation we've ever had. Attention to detail is remarkable."</span>
+            <span class="lang-es">"La mejor instalación de pisos que hemos tenido. Atención al detalle increíble."</span>
+        </p>
+        <div class="client-info">
+            <span class="client-name">- John P.</span>
+            <span class="review-date">2023</span>
+        </div>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+            <span class="lang-en">"Reliable team that respects your home. Bathroom renovation exceeded expectations!"</span>
+            <span class="lang-es">"Equipo confiable que respeta tu hogar. ¡La renovación del baño superó expectativas!"</span>
+        </p>
+        <div class="client-info">
+            <span class="client-name">- Laura M.</span>
+            <span class="review-date">2024</span>
+        </div>
+    </div>
+
+    <!-- Tarjeta 4 -->
+    <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p class="review-text">
+            <span class="lang-en">"Great service and quality materials. Minor delays, but worth the wait."</span>
+            <span class="lang-es">"Excelente servicio y materiales de calidad. Pequeños retrasos, pero valió la pena la espera."</span>
+        </p>
+        <div class="client-info">
+            <span class="client-name">- Carlos S.</span>
+            <span class="review-date">2025</span>
+        </div>
+    </div>
+
+    <!-- Tarjeta 5 -->
+    <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+            <span class="lang-en">"Exceptional design ideas and flawless execution. Our living room looks amazing!"</span>
+            <span class="lang-es">"Ideas de diseño excepcionales y ejecución impecable. ¡Nuestra sala luce increíble!"</span>
+        </p>
+        <div class="client-info">
+            <span class="client-name">- Emily R.</span>
+            <span class="review-date">2023</span>
+        </div>
+    </div>
+
+    <!-- Tarjeta 6 -->
+    <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+            <span class="lang-en">"Fast, friendly, and creative. Our patio renovation turned out better than we imagined."</span>
+            <span class="lang-es">"Rápidos, amables y creativos. La renovación de nuestro patio quedó mejor de lo que imaginamos."</span>
+        </p>
+        <div class="client-info">
+            <span class="client-name">- David L.</span>
+            <span class="review-date">2024</span>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="about">
+    <h2 class="section-title"><span class="lang-en">About Us</span><span class="lang-es">Nuestra Empresa</span></h2>
+    <div class="grid about-grid">
+        <div class="about-content">
+            <h3><span class="lang-en">Professional Remodeling Specialists</span><span class="lang-es">Expertos en Remodelación Profesional</span></h3>
+            <p class="about-text">
+                <span class="lang-en">With deep roots in Weaverville, NC, we combine traditional craftsmanship with modern techniques to transform your spaces. Our passion for excellence drives every project, from initial design to final installation.</span>
+                <span class="lang-es">Con raíces en Weaverville, NC, combinamos artesanía tradicional con técnicas modernas para transformar tus espacios. Nuestra pasión por la excelencia impulsa cada proyecto, desde el diseño inicial hasta la instalación final.</span>
+            </p>
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--accent);">✓</div>
+                    <span class="lang-en">15+ Years Experience</span>
+                    <span class="lang-es">15+ Años de Experiencia</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--primary);">✓</div>
+                    <span class="lang-en">100% Satisfaction Guarantee</span>
+                    <span class="lang-es">Garantía de Satisfacción</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--secondary);">✓</div>
+                    <span class="lang-en">Free Consultations</span>
+                    <span class="lang-es">Consultas Gratuitas</span>
+                </div>
+            </div>
+        </div>
+        <div class="about-image">
+            <div class="image-frame">
+                <img src="1.jpg" alt="Our Team">
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="process">
+        <h2 class="section-title"><span class="lang-en">Our Process</span><span class="lang-es">Nuestro Proceso</span></h2>
+        <div class="grid process-grid">
+            <div class="process-step">
+                <h4>1. <span class="lang-en">Consultation</span><span class="lang-es">Consulta</span></h4>
+                <p><span class="lang-en">We listen to your vision and scope.</span><span class="lang-es">Escuchamos tu visión y alcance.</span></p>
+            </div>
+            <div class="process-step">
+                <h4>2. <span class="lang-en">Design</span><span class="lang-es">Diseño</span></h4>
+                <p><span class="lang-en">Detailed plans and material selection.</span><span class="lang-es">Planes detallados y selección de materiales.</span></p>
+            </div>
+            <div class="process-step">
+                <h4>3. <span class="lang-en">Build</span><span class="lang-es">Construcción</span></h4>
+                <p><span class="lang-en">Expert craftsmanship on-site.</span><span class="lang-es">Mano de obra experta en sitio.</span></p>
+            </div>
+            <div class="process-step">
+                <h4>4. <span class="lang-en">Finish</span><span class="lang-es">Acabado</span></h4>
+                <p><span class="lang-en">Final touches and quality check.</span><span class="lang-es">Toques finales y control de calidad.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title"><span class="lang-en">Our Projects</span><span class="lang-es">Nuestros Proyectos</span></h2>
+        <div class="grid gallery-grid">
+            <div class="gallery-item"><img src="1000221538.jpg" alt="Project 1"></div>
+            <div class="gallery-item"><img src="1000221543.jpg" alt="Project 2"></div>
+            <div class="gallery-item"><img src="1000221545.jpg" alt="Project 3"></div>
+            <div class="gallery-item"><img src="1000221548.jpg" alt="Project 4"></div>
+        </div>
+        <div class="grid gallery-grid">
+            <div class="gallery-item"><img src="1000221549.jpg" alt="Project 5"></div>
+            <div class="gallery-item"><img src="1000221550.jpg" alt="Project 6"></div>
+            <div class="gallery-item"><img src="1000221551.jpg" alt="Project 7"></div>
+            <div class="gallery-item"><img src="1000221555.jpg" alt="Project 8"></div>
+        </div>
+        <div class="grid gallery-grid">
+            <div class="gallery-item"><img src="1000221556.jpg" alt="Project 9"></div>
+            <div class="gallery-item"><img src="1000221557.jpg" alt="Project 10"></div>
+            <div class="gallery-item"><img src="1000221558.jpg" alt="Project 11"></div>
+            <div class="gallery-item"><img src="1000221562.jpg" alt="Project 12"></div>
+        </div>
+    </section>
+
+    <!-- Insurance & Estimates Section -->
+    <section class="insurance-estimates">
+        <h3><span class="lang-en">Fully Insured & Free Estimates</span><span class="lang-es">Completamente Asegurados y Estimaciones Gratis</span></h3>
+        <p><span class="lang-en">Your peace of mind is our priority. We're fully licensed and insured, and we provide free, no-obligation estimates for all projects.</span><span class="lang-es">Tu tranquilidad es nuestra prioridad. Estamos completamente licenciados y asegurados, y proporcionamos estimaciones gratuitas sin compromiso para todos los proyectos.</span></p>
+        
+        <div class="insurance-badges">
+            <div class="badge">
+                <div class="badge-icon">🛡️</div>
+                <div class="badge-text">
+                    <span class="lang-en">FULLY INSURED</span>
+                    <span class="lang-es">COMPLETAMENTE ASEGURADOS</span>
+                </div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">💰</div>
+                <div class="badge-text">
+                    <span class="lang-en">FREE ESTIMATES</span>
+                    <span class="lang-es">ESTIMACIONES GRATIS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estimate" class="estimate">
+        <h2><span class="lang-en">Get Your Free Estimate Today</span><span class="lang-es">Obtén tu Estimación Gratis Hoy</span></h2>
+        <p><span class="lang-en">Call us now or visit our office for a no-obligation quote. Let's bring your vision to life!</span><span class="lang-es">Llámanos o visítanos para una cotización sin compromiso. ¡Hacemos realidad tu visión!</span></p>
+        <button class="btn" onclick="window.location='tel:+18283784234'"><span class="lang-en">Call +1 (828) 378-4234</span><span class="lang-es">Llamar +1 (828) 378-4234</span></button>
+    </section>
+
+    <section id="location">
+        <h2 class="section-title"><span class="lang-en">Our Location</span><span class="lang-es">Nuestra Ubicación</span></h2>
+        <div class="map-container">
+            <iframe 
+                src="https://maps.google.com/maps?q=Weaverville,%20NC&z=15&output=embed" 
+                allowfullscreen 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2 class="section-title"><span class="lang-en">FAQ</span><span class="lang-es">Preguntas Frecuentes</span></h2>
+        <div class="faq">
+            <div class="faq-item">
+                <h4><span class="lang-en">How long does a remodel take?</span><span class="lang-es">¿Cuánto dura una remodelación?</span></h4>
+                <p><span class="lang-en">Typical projects range from 2 to 8 weeks.</span><span class="lang-es">Los proyectos suelen durar de 2 a 8 semanas.</span></p>
+            </div>
+            <div class="faq-item">
+                <h4><span class="lang-en">Do you offer financing?</span><span class="lang-es">¿Ofrecen financiamiento?</span></h4>
+                <p><span class="lang-en">Yes, we have flexible payment plans.</span><span class="lang-es">Sí, contamos con planes de pago flexibles.</span></p>
+            </div>
+            <div class="faq-item">
+            <h4>
+                <span class="lang-en">What payment methods do you accept?</span>
+                <span class="lang-es">¿Qué métodos de pago aceptan?</span>
+            </h4>
+            <p>
+                <span class="lang-en">We accept checks and cash.</span>
+                <span class="lang-es">Aceptamos cheques y efectivo.</span>
+            </p>
+        </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> High Mountain Remodeling LLC. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('open');
+        }
+        function toggleLanguage() {
+            const html = document.documentElement;
+            html.lang = html.lang === 'en' ? 'es' : 'en';
+        }
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        window.addEventListener('scroll', () => {
+            document.querySelector('.nav-container').style.backgroundColor =
+                window.scrollY > 100 ? 'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.95)';
+        });
+        // Actualizar etiquetas según el idioma
+    function updateButtonLabels() {
+        const isSpanish = document.documentElement.lang === 'es';
+        document.querySelectorAll('.contact-btn').forEach(btn => {
+            const labelKey = isSpanish ? 'data-lang-es' : 'data-lang-en';
+            btn.setAttribute('aria-label', btn.getAttribute(labelKey));
+        });
+    }
+
+    // Actualizar al cambiar idioma
+    document.querySelector('.lang-switcher').addEventListener('click', updateButtonLabels);
+    updateButtonLabels(); // Inicializar
+    </script>
+</body>
+</html>
